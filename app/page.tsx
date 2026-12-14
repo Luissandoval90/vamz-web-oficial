@@ -1,5 +1,8 @@
 import Link from "next/link";
 import { WinterHero } from "@/components/winter-hero";
+import { OrbitRoom } from "@/components/orbit";
+import { Inter, Inter_Tight } from "next/font/google";
+import "./orbit.css";
 
 import { PublicFrame } from "@/components/public-frame";
 import { FeaturedCarousel } from "@/components/featured-carousel";
@@ -7,6 +10,8 @@ import { NetworkLink } from "@/components/network-link";
 import { UiIcon } from "@/components/ui-icon";
 import { getPublicResources, getPublicSocialLinks } from "@/lib/public-content";
 export const dynamic = "force-dynamic";
+const display = Inter_Tight({ subsets: ["latin"], variable: "--orb-title" });
+const ui = Inter({ subsets: ["latin"], variable: "--orb-ui" });
 const questions = [
   [
     "¿Necesito una cuenta para descargar?",
@@ -30,16 +35,22 @@ export default async function Home() {
     getPublicResources(),
     getPublicSocialLinks(),
   ]);
-  const featured = resources.slice(0, 4);
+  const featured = resources.slice(12, 16);
   return (
     <PublicFrame>
       <main id="contenido" className="studio-home">
-        <WinterHero />
+        {resources.length ? (
+          <div className={display.variable + " " + ui.variable}>
+            <OrbitRoom resources={resources} />
+          </div>
+        ) : (
+          <WinterHero />
+        )}
         <div className="page-shell">
           {featured.length > 0 && (
             <div className="studio-showcase" data-reveal="section">
               <div className="summit-heading">
-                <h2>Destacados</h2>
+                <h2>Más para explorar</h2>
                 <Link href="/recursos">
                   Ver todos <UiIcon name="arrow" />
                 </Link>
