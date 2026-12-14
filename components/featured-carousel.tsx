@@ -123,19 +123,13 @@ export function FeaturedCarousel({
         key={resource.id + "-copy"}
         data-instant={instant || reduced}
       >
-        <span className="spotlight-label">
-          <span /> Descubre en VAMZ
-        </span>
+        <span className="spotlight-label">Destacados</span>
         <div className="spotlight-meta">
           <span>{getResourceKind(resource.filename)}</span>
           <span>{formatBytes(resource.fileSize)}</span>
         </div>
-        <h1 id="home-title">{resource.title || resource.filename}</h1>
-        <p>
-          {resource.description && resource.description.length > 30
-            ? resource.description.slice(0, 150)
-            : "Una nueva forma de darle vida a tu mundo. Conoce el recurso, descubre sus detalles y hazlo parte de tu próxima partida."}
-        </p>
+        <h2 id="home-title">{resource.title || resource.filename}</h2>
+        {resource.description?.trim() && <p>{resource.description}</p>}
         <div className="spotlight-actions">
           <Link
             href={"/recurso/" + resource.id}

@@ -3,6 +3,7 @@ import { Manrope } from "next/font/google";
 import "./globals.css";
 import "./library.css";
 import "./studio.css";
+import "./winter.css";
 import { connection } from "next/server";
 
 const manrope = Manrope({
@@ -29,7 +30,7 @@ export const metadata: Metadata = {
   },
 };
 export const viewport: Viewport = {
-  themeColor: "#141718",
+  themeColor: "#0b211e",
   colorScheme: "dark",
 };
 export default async function RootLayout({

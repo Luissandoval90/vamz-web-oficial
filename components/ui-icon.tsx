@@ -1,4 +1,7 @@
 type IconName =
+  | "gift"
+  | "cube"
+  | "cabin"
   | "arrow"
   | "external"
   | "search"
@@ -15,7 +18,12 @@ type IconName =
   | "chevron"
   | "check";
 type CommunityIconName =
-  "star" | "eye" | "message" | "clock" | "shield" | "heart";
+  | "star"
+  | "eye"
+  | "message"
+  | "clock"
+  | "shield"
+  | "heart";
 
 export function UiIcon({
   name,
@@ -25,6 +33,9 @@ export function UiIcon({
   className?: string;
 }) {
   const paths: Record<IconName | CommunityIconName, string> = {
+    cabin: "M2 11 12 2l10 9M5 9v12h14V9M10 21v-7h4v7M17 6V3h2v5",
+    cube: "m12 2 10 5.5v10L12 23 2 17.5v-10L12 2ZM2 7.5 12 13l10-5.5M12 13v10M7 5l10 5.5",
+    gift: "M3 8h18v5H3zM5 13v8h14v-8M12 8v13M12 8C4 8 4 2 7 2c3 0 5 6 5 6Zm0 0c8 0 8-6 5-6-3 0-5 6-5 6Z",
     star: "m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9L12 3Z",
     play: "m9 5 11 7-11 7V5Z",
     pause: "M8 5v14M16 5v14",

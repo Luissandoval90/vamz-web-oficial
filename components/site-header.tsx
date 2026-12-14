@@ -38,10 +38,13 @@ export function SiteHeader({ actions, extraContent }: SiteHeaderProps) {
   return (
     <header className="site-header" ref={header}>
       <div className="header-inner">
-        <Link href="/" className="wordmark" aria-label="VAMZ, Minecraft & comunidad, inicio">
+        <Link
+          href="/"
+          className="wordmark"
+          aria-label="VAMZ, Minecraft & comunidad, inicio"
+        >
           VAMZ
           <span className="brand-square" />
-          <span className="wordmark-label">Minecraft & comunidad</span>
         </Link>
         <button
           ref={toggle}
@@ -64,24 +67,24 @@ export function SiteHeader({ actions, extraContent }: SiteHeaderProps) {
               aria-current={pathname === "/" ? "page" : undefined}
               onClick={() => setOpen(false)}
             >
-              Inicio
+              <UiIcon name="cabin" /> Inicio
             </Link>
             <Link
               href="/recursos"
               aria-current={pathname.startsWith("/recurs") ? "page" : undefined}
               onClick={() => setOpen(false)}
             >
-              Explorar
+              <UiIcon name="grid" /> Explorar
             </Link>
             <Link
               href="/minecraft"
               aria-current={pathname === "/minecraft" ? "page" : undefined}
               onClick={() => setOpen(false)}
             >
-              Minecraft
+              <UiIcon name="cube" /> Minecraft
             </Link>
             <Link href="/#comunidad" onClick={() => setOpen(false)}>
-              Comunidad <UiIcon name="external" />
+              <UiIcon name="message" /> Comunidad
             </Link>
           </nav>
           <nav className="site-actions" aria-label="Tu cuenta">

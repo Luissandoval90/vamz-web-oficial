@@ -168,7 +168,7 @@ body {
   border-left: 1px solid #ffffff4a;
   padding-left: 10px;
 }
-.spotlight h1 {
+.spotlight h2 {
   font-size: clamp(32px, 3.6vw, 52px);
   letter-spacing: -0.048em;
   line-height: 1.08;
@@ -1238,7 +1238,7 @@ body {
     min-height: 560px;
     border-radius: 13px;
   }
-  .spotlight h1 {
+  .spotlight h2 {
     font-size: 39px;
     max-width: 17ch;
   }
@@ -1522,7 +1522,7 @@ body {
   .spotlight {
     min-height: 550px;
   }
-  .spotlight h1 {
+  .spotlight h2 {
     font-size: 34px;
   }
   .spotlight-copy {

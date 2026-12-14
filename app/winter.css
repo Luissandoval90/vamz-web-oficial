@@ -1,0 +1,398 @@
+:root {
+  --background: #0b1d1b;
+  --surface: #132a26;
+  --surface-hover: #1b3831;
+  --foreground: #fff9ec;
+  --muted: #b7c9bf;
+  --border: #304b42;
+  --accent: #ffce84;
+  --accent-hover: #ffdda9;
+  --accent-ink: #302112;
+}
+.site-header {
+  background: #0b211ef7;
+  border-color: #29453d;
+}
+.site-header .brand-square {
+  background: #ef6956;
+  box-shadow: 0 -7px #fff6df;
+}
+.primary-navigation a[aria-current],
+.primary-navigation a:hover {
+  background: #234239;
+  color: #fff6e3;
+}
+.primary-navigation a .ui-icon {
+  width: 17px;
+  height: 17px;
+  color: #ffce84;
+}
+.winter {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin-top: 24px;
+  border-radius: 20px;
+  background: #102635;
+  color: #fff9e7;
+  display: flex;
+  align-items: center;
+  min-height: clamp(390px, 34vw, 484px);
+}
+.village {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url(/aldea.svg) right center/cover no-repeat;
+}
+.village:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    #0a2228 0%,
+    #0a2228ec 23%,
+    #0a222883 41%,
+    transparent 59%
+  );
+}
+.village img {
+  position: absolute;
+  height: 48%;
+  width: auto;
+  bottom: 7%;
+  right: 36%;
+  filter: drop-shadow(6px 7px 0 #182e4130);
+  animation: arrive 0.72s var(--ease-out) both;
+}
+.winter-copy {
+  padding: 40px clamp(28px, 4vw, 68px);
+  animation: arrive 0.52s var(--ease-out) both;
+}
+.winter h1 {
+  font-size: clamp(56px, 6vw, 92px);
+  letter-spacing: -0.065em;
+  font-weight: 800;
+  line-height: 0.98;
+  text-shadow: 0 4px #163036;
+}
+.winter-copy p {
+  font-size: clamp(15px, 1.18vw, 18px);
+  line-height: 1.55;
+  max-width: 36ch;
+  margin: 22px 0 26px;
+  color: #e0eee9;
+  text-wrap: pretty;
+}
+.winter-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.winter-actions a,
+.snow-control {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: white;
+  background: #0b292ae6;
+  border: 1px solid #94b4ad85;
+  border-radius: 10px;
+  min-height: 48px;
+  padding: 0 18px;
+  font-size: 14px;
+  font-weight: 800;
+  transition:
+    transform 0.18s var(--ease-out),
+    background 0.2s;
+}
+.winter-actions a:first-child {
+  background: #b52e30;
+  border-color: #ed6960;
+  box-shadow: 0 4px #681e21;
+}
+.winter-actions .ui-icon {
+  width: 20px;
+  height: 20px;
+}
+.snow-control {
+  position: absolute;
+  bottom: 16px;
+  right: 16px;
+  padding: 0;
+  width: 42px;
+  min-height: 42px;
+  cursor: pointer;
+}
+.snow-control .ui-icon {
+  width: 18px;
+  height: 18px;
+}
+.snow,
+.snow:after {
+  position: absolute;
+  inset: -180px 0 0 -36px;
+  content: "";
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 24px 24px, #fff 1.5px, transparent 2px),
+    radial-gradient(circle at 91px 123px, #fffd 1px, transparent 1.6px),
+    radial-gradient(circle at 141px 65px, #fff9 1px, transparent 1.6px);
+  background-size: 172px 180px;
+  animation: fall 10s linear infinite;
+}
+.snow:after {
+  inset: 0;
+  background-position: 56px 71px;
+  animation-duration: 15s;
+  opacity: 0.65;
+}
+.winter[data-paused="true"] .snow,
+.winter[data-paused="true"] .snow:after {
+  animation-play-state: paused;
+}
+@keyframes fall {
+  to {
+    transform: translateY(180px);
+  }
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+.studio-home .studio-showcase {
+  display: block;
+  margin-top: 24px;
+}
+.studio-showcase .spotlight {
+  min-height: 360px;
+  background: #152e29;
+  border-color: #365349;
+}
+.spotlight .spotlight-art {
+  left: 46%;
+}
+.spotlight .spotlight-shade {
+  background:
+    linear-gradient(90deg, #152e29 46%, transparent 74%),
+    linear-gradient(0deg, #0c201ff5, transparent 48%);
+}
+.spotlight .spotlight-label {
+  margin-bottom: 18px;
+  background: none;
+  padding: 0;
+  color: var(--accent);
+  border: 0;
+  font-size: 15px;
+}
+.spotlight .spotlight-copy {
+  padding: 30px 36px;
+  max-width: 52%;
+}
+.spotlight .spotlight-copy h2 {
+  font-size: clamp(26px, 2.6vw, 40px);
+  max-width: 100%;
+}
+.spotlight .spotlight-navigation {
+  background: #0d231fc9;
+  padding: 14px 30px 14px 36px;
+}
+.spotlight .spotlight-tab-title {
+  font-size: 12px;
+}
+.spotlight-tab-track > span {
+  background: var(--accent);
+}
+.studio-home .resource-card,
+.social-hub .social-hub-card,
+.site-footer {
+  background: #122923;
+  border-color: #345247;
+}
+.studio-home .discord-hub {
+  background: #63252a;
+  border-color: #94464a;
+  color: #fff7e7;
+}
+.studio-home .discord-hub p,
+.studio-home .discord-hub h3,
+.studio-home .discord-hub div > span {
+  color: #fff0dd;
+}
+.studio-home .discord-hub-button {
+  background: #fff1d6;
+  color: #411b1e;
+}
+.studio-home .resource-card-copy p,
+.studio-home .resource-card-meta,
+.social-hub .social-hub-card p {
+  font-size: 13px;
+}
+@media (hover: hover) {
+  .winter-actions a:hover,
+  .snow-control:hover {
+    transform: translateY(-2px);
+    background: #255049;
+  }
+  .winter-actions a:first-child:hover {
+    background: #cf3936;
+  }
+  .primary-navigation a:hover .ui-icon {
+    transform: translateY(-2px);
+  }
+  .primary-navigation .ui-icon {
+    transition: transform 0.2s;
+  }
+}
+@media (min-width: 701px) and (max-width: 1090px) {
+  .site-header .header-inner {
+    gap: 14px;
+    padding-inline: 18px;
+  }
+  .primary-navigation a {
+    padding-inline: 8px;
+  }
+  .primary-navigation a .ui-icon {
+    display: none;
+  }
+  .site-header .site-actions {
+    gap: 4px;
+  }
+  .site-header .site-actions a {
+    padding-inline: 10px;
+  }
+}
+@media (max-width: 1100px) {
+  .village {
+    background-size: 100% 100%;
+  }
+  .winter-copy p {
+    max-width: 31ch;
+  }
+  .winter-actions a {
+    padding-inline: 13px;
+    font-size: 13px;
+  }
+}
+@media (max-width: 900px) {
+  .winter {
+    min-height: 350px;
+  }
+  .village img {
+    height: 38%;
+    right: 33%;
+  }
+  .winter-copy {
+    padding: 28px 22px;
+  }
+  .winter-copy p {
+    max-width: 28ch;
+  }
+}
+@media (max-width: 760px) {
+  .studio-home .studio-showcase,
+  .winter {
+    margin-top: 16px;
+  }
+  .winter {
+    display: block;
+    border-radius: 14px;
+    padding-top: clamp(190px, 57vw, 300px);
+  }
+  .village {
+    bottom: auto;
+    height: clamp(218px, 66vw, 355px);
+    background-size: auto 100%;
+    background-position: right top;
+  }
+  .village:before {
+    background: linear-gradient(0deg, #102635, transparent 22%);
+  }
+  .village img {
+    height: 46%;
+    right: 62%;
+    bottom: 12%;
+  }
+  .winter-copy {
+    padding: 0 20px 26px;
+  }
+  .winter h1 {
+    font-size: clamp(32px, 8.5vw, 52px);
+    line-height: 1.08;
+  }
+  .winter h1 br {
+    display: none;
+  }
+  .winter h1 br:after {
+    content: " ";
+  }
+  .winter-copy p {
+    max-width: 42ch;
+    margin: 12px 0 20px;
+    font-size: 14px;
+  }
+  .snow-control {
+    top: 10px;
+    right: 10px;
+    bottom: auto;
+  }
+  .winter-actions {
+    gap: 8px;
+  }
+  .winter-actions a {
+    min-height: 44px;
+    padding: 0 10px;
+    gap: 6px;
+  }
+  .winter-actions .ui-icon {
+    width: 17px;
+    height: 17px;
+  }
+  .spotlight .spotlight-art {
+    left: 0;
+    bottom: auto;
+    height: clamp(170px, 48vw, 300px);
+  }
+  .spotlight .spotlight-shade {
+    background: linear-gradient(0deg, #152e29 5%, transparent 64%);
+    height: clamp(170px, 48vw, 300px);
+  }
+  .spotlight .spotlight-copy {
+    max-width: 100%;
+    padding: clamp(155px, 43vw, 275px) 20px 22px;
+  }
+  .spotlight .spotlight-label {
+    margin-bottom: 12px;
+  }
+  .spotlight .spotlight-navigation {
+    padding: 12px 16px;
+  }
+  .spotlight .spotlight-tab-title {
+    display: none;
+  }
+  .spotlight .spotlight-actions {
+    margin-top: 16px;
+  }
+}
+@media (max-width: 385px) {
+  .winter-actions a {
+    width: 100%;
+  }
+  .village img {
+    right: 69%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .winter *,
+  .snow:after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .snow-control {
+    display: none;
+  }
+}
