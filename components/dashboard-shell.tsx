@@ -175,7 +175,6 @@ export function DashboardShell({
       <header className="site-header dashboard-topbar dashboard-topbar-plain">
         <Link className="wordmark" href="/">
           VAMZ
-          <span className="brand-square" />
         </Link>
         <div className="site-actions">
           <div className="topbar-pill">{displayName}</div>

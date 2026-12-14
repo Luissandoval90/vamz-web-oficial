@@ -16,13 +16,13 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://vamz.umifront.com"),
   title: {
     default: "VAMZ — Recursos para tu mundo de Minecraft",
-    template: "%s | VAMZ Studio",
+    template: "%s | VAMZ",
   },
   description:
-    "Recursos, portadas y creatividad. Explora la biblioteca de VAMZ Studio y forma parte de la comunidad.",
-  applicationName: "VAMZ Studio",
+    "Recursos, portadas y creatividad. Explora la biblioteca de VAMZ y forma parte de la comunidad.",
+  applicationName: "VAMZ",
   openGraph: {
-    title: "VAMZ Studio",
+    title: "VAMZ",
     description:
       "Packs, texturas, versiones y opiniones de la comunidad de Minecraft en VAMZ.",
     locale: "es_PE",
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   },
 };
 export const viewport: Viewport = {
-  themeColor: "#0b211e",
+  themeColor: "#111214",
   colorScheme: "dark",
 };
 export default async function RootLayout({

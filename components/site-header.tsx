@@ -44,7 +44,6 @@ export function SiteHeader({ actions, extraContent }: SiteHeaderProps) {
           aria-label="VAMZ, Minecraft & comunidad, inicio"
         >
           VAMZ
-          <span className="brand-square" />
         </Link>
         <button
           ref={toggle}
@@ -74,14 +73,14 @@ export function SiteHeader({ actions, extraContent }: SiteHeaderProps) {
               aria-current={pathname.startsWith("/recurs") ? "page" : undefined}
               onClick={() => setOpen(false)}
             >
-              <UiIcon name="grid" /> Explorar
+              <UiIcon name="layers" /> Recursos
             </Link>
             <Link
               href="/minecraft"
               aria-current={pathname === "/minecraft" ? "page" : undefined}
               onClick={() => setOpen(false)}
             >
-              <UiIcon name="cube" /> Minecraft
+              <UiIcon name="cube" /> Versiones
             </Link>
             <Link href="/#comunidad" onClick={() => setOpen(false)}>
               <UiIcon name="message" /> Comunidad

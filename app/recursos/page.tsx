@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/recursos" },
   title: "Recursos",
   description:
-    "Explora y descarga los recursos y portadas publicados por VAMZ Studio.",
+    "Explora y descarga los recursos y portadas publicados por VAMZ.",
 };
 
 export default async function RecursosPage({
