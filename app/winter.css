@@ -301,12 +301,12 @@
   .winter {
     display: block;
     border-radius: 14px;
-    padding-top: clamp(190px, 57vw, 300px);
+    padding-top: clamp(218px, 66vw, 355px);
   }
   .village {
     bottom: auto;
     height: clamp(218px, 66vw, 355px);
-    background-size: auto 100%;
+    background-size: 179% 100%;
     background-position: right top;
   }
   .village:before {
@@ -314,7 +314,7 @@
   }
   .village img {
     height: 46%;
-    right: 62%;
+    right: 68%;
     bottom: 12%;
   }
   .winter-copy {
