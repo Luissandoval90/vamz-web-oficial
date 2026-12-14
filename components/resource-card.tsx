@@ -69,6 +69,7 @@ export function ResourcePreview({
   const titleId = useId();
   const title = resource.title?.trim() || resource.filename;
   const label = kind || cardKind(resource);
+  const extension = getFileExtension(resource.filename).toUpperCase();
   const size = formatBytes(resource.fileSize);
   return (
     <>
@@ -113,8 +114,7 @@ export function ResourcePreview({
           )}
           <div className="peek-text">
             <small>
-              {label} · {getFileExtension(resource.filename).toUpperCase()} ·{" "}
-              {size}
+              {label}{extension && extension !== label.toUpperCase() ? " · " + extension : ""} · {size}
             </small>
             <h2 id={titleId}>{title}</h2>
             <p>
