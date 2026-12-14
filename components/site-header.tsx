@@ -62,6 +62,13 @@ export function SiteHeader({ actions, extraContent }: SiteHeaderProps) {
           className="wordmark"
           aria-label="VAMZ, Minecraft & comunidad, inicio"
         >
+          <svg className="peak-mark" viewBox="0 0 32 32" aria-hidden="true">
+            <path
+              fill="currentColor"
+              d="M1 4h8v6h4v6h6v-6h4V4h8v9h-4v6h-4v6h-4v4h-6v-4H9v-6H5v-6H1z"
+            />
+            <path fill="#ffc77f" d="M13 3h6v7h-6z" />
+          </svg>
           VAMZ
         </Link>
         <button

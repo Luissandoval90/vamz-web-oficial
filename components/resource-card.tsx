@@ -17,9 +17,11 @@ const date = new Intl.DateTimeFormat("es-PE", {
 export function ResourceCard({
   resource,
   kind,
+  priority = false,
 }: {
   resource: CatalogResource;
   kind?: string;
+  priority?: boolean;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [shown, setShown] = useState(false);
@@ -32,7 +34,12 @@ export function ResourceCard({
     <article className="product" data-reveal="card">
       <Link className="product-link" href={href} prefetch={false}>
         <div className="product-art">
-          <ResourceThumb resource={resource} optimize />
+          <ResourceThumb
+            resource={resource}
+            optimize
+            priority={priority}
+            sizes="(max-width:620px) 100vw, (max-width:1050px) 50vw, 400px"
+          />
           <span>{label}</span>
         </div>
         <div className="product-text">

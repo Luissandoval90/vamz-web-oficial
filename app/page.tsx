@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { WinterHero } from "@/components/winter-hero";
 
 import { PublicFrame } from "@/components/public-frame";
@@ -37,25 +38,33 @@ export default async function Home() {
         <div className="page-shell">
           {featured.length > 0 && (
             <div className="studio-showcase" data-reveal="section">
+              <div className="summit-heading">
+                <h2>Destacados</h2>
+                <Link href="/recursos">
+                  Ver todos <UiIcon name="arrow" />
+                </Link>
+              </div>
               <FeaturedCarousel resources={featured} />
             </div>
           )}
         </div>
         {links.length > 0 && (
-          <nav
-            id="comunidad"
-            className="networks page-shell"
-            data-reveal="section"
-            aria-label="Comunidad"
-          >
-            {links.map((link) => (
-              <NetworkLink
-                key={link.id}
-                platform={link.platform}
-                url={link.url}
-              />
-            ))}
-          </nav>
+          <section id="comunidad" className="summit-community page-shell">
+            <h2>Comunidad</h2>
+            <nav
+              className="networks"
+              data-reveal="section"
+              aria-label="Comunidad"
+            >
+              {links.map((link) => (
+                <NetworkLink
+                  key={link.id}
+                  platform={link.platform}
+                  url={link.url}
+                />
+              ))}
+            </nav>
+          </section>
         )}
         <section
           className="page-shell studio-section studio-help"
@@ -80,7 +89,7 @@ export default async function Home() {
         </section>
       </main>
       <div className="snowfall" aria-hidden="true">
-        {Array.from({ length: 56 }, (_, i) => (
+        {Array.from({ length: 43 }, (_, i) => (
           <i
             key={i}
             style={{

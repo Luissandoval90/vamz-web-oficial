@@ -5,6 +5,7 @@ import "./library.css";
 import "./studio.css";
 import "./winter.css";
 import "./discovery.css";
+import "./summit.css";
 import { connection } from "next/server";
 
 const manrope = Manrope({
@@ -31,7 +32,7 @@ export const metadata: Metadata = {
   },
 };
 export const viewport: Viewport = {
-  themeColor: "#111214",
+  themeColor: "#101719",
   colorScheme: "dark",
 };
 export default async function RootLayout({

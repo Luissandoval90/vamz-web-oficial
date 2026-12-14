@@ -7,15 +7,30 @@ export function WinterHero() {
     <section className="winter" aria-labelledby="winter-title">
       <div className="winter-inner page-shell">
         <div className="winter-copy">
-          <h1 id="winter-title">VAMZ</h1>
-          <p>Recursos para Minecraft</p>
+          <h1 id="winter-title">
+            Recursos para
+            <br />
+            Minecraft
+          </h1>
+          <form action="/recursos" role="search" className="summit-search">
+            <UiIcon name="search" />
+            <input
+              name="q"
+              type="search"
+              maxLength={120}
+              placeholder="Buscar packs, addons y texturas"
+              aria-label="Buscar en recursos"
+            />
+            <button aria-label="Buscar recursos">
+              <UiIcon name="arrow" />
+            </button>
+          </form>
           <div className="winter-actions">
             <Link href="/recursos">
-              <UiIcon name="layers" />
-              Explorar recursos
+              Ver catálogo <UiIcon name="arrow" />
             </Link>
             <Link href="/minecraft">
-              Versiones <UiIcon name="chevron" />
+              Versiones <UiIcon name="cube" />
             </Link>
           </div>
         </div>

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+
 import { PublicFrame } from "@/components/public-frame";
 import { ResourceCatalog } from "@/components/resource-catalog";
 import { getPublicResources } from "@/lib/public-content";
@@ -25,11 +25,6 @@ export default async function RecursosPage({
   return (
     <PublicFrame>
       <main className="page-shell catalog-page" id="contenido">
-        <nav className="breadcrumbs" aria-label="Ruta de navegación">
-          <Link href="/">Inicio</Link>
-          <span>/</span>
-          <span aria-current="page">Recursos</span>
-        </nav>
         <div className="catalog-page-heading">
           <div>
             <h1 className="page-title">Recursos</h1>
@@ -41,15 +36,6 @@ export default async function RecursosPage({
           initialSearch={query}
           initialCategory={category}
         />
-        <section className="contribute-banner">
-          <div>
-            <h2>¿Buscas una versión de Minecraft?</h2>
-            <p>Consulta las versiones disponibles por edición y dispositivo.</p>
-          </div>
-          <Link className="action-button is-accent" href="/minecraft">
-            Ver versiones
-          </Link>
-        </section>
       </main>
     </PublicFrame>
   );

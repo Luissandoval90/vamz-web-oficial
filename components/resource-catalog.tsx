@@ -92,6 +92,19 @@ export function ResourceCatalog({
                 </button>
               ) : null}
             </div>
+            <label className="small-category">
+              Categoría
+              <select
+                value={category}
+                onChange={(e) =>
+                  setCategory(categories[e.currentTarget.selectedIndex])
+                }
+              >
+                {categories.map((item) => (
+                  <option key={item}>{item}</option>
+                ))}
+              </select>
+            </label>
             <label className="catalog-sort">
               <span>Ordenar por</span>
               <select
@@ -134,8 +147,12 @@ export function ResourceCatalog({
       {sorted.length ? (
         <>
           <div className="public-resource-grid preview-grid">
-            {sorted.slice(0, visibleCount).map((resource) => (
-              <ResourceCard resource={resource} key={resource.id} />
+            {sorted.slice(0, visibleCount).map((resource, index) => (
+              <ResourceCard
+                priority={index === 0}
+                resource={resource}
+                key={resource.id}
+              />
             ))}
           </div>
           {sorted.length > visibleCount ? (

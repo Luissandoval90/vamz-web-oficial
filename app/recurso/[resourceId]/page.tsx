@@ -174,12 +174,11 @@ export default async function ResourceDetailPage({
                 <UiIcon name="download" />
               </span>
               <div>
-                <p>
+                <h2>
                   {resource.version
                     ? "Minecraft " + resource.version
-                    : "Listo para descargar"}
-                </p>
-                <h2>Hazlo parte de tu mundo.</h2>
+                    : "Descarga"}
+                </h2>
               </div>
             </div>
             <dl className="download-facts">
@@ -228,7 +227,7 @@ export default async function ResourceDetailPage({
             </div>
             <a className="text-link" href="#resenas">
               <UiIcon name="message" />
-              Ver reseñas de la comunidad
+              Comentarios y reseñas
             </a>
           </aside>
         </div>
@@ -247,11 +246,10 @@ export default async function ResourceDetailPage({
           <section className="related-section">
             <div className="detail-section-heading">
               <div>
-                <p className="section-kicker">Sigue explorando</p>
-                <h2>También puede gustarte</h2>
+                <h2>Más recursos</h2>
               </div>
               <Link href="/recursos" className="text-link">
-                Ver biblioteca <UiIcon name="arrow" />
+                Ver catálogo <UiIcon name="arrow" />
               </Link>
             </div>
             <div className="public-resource-grid">

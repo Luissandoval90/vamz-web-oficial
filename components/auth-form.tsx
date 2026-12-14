@@ -64,19 +64,21 @@ export function AuthForm({
   return (
     <section className="auth-card">
       <div className="section-heading">
-        <p className="section-kicker">
-          {login ? "Qué bueno verte de nuevo" : "Un nuevo comienzo"}
-        </p>
         <h1 className="page-title">
-          {login ? "Vuelve a tu mundo." : "Hazlo parte de ti."}
+          {login ? "Iniciar sesión" : "Crear cuenta"}
         </h1>
         <p>
           {login
-            ? "Inicia sesión con tu cuenta de VAMZ."
+            ? "Accede para comentar y valorar recursos."
             : "Crea tu cuenta para valorar los recursos y compartir tu experiencia con la comunidad."}
         </p>
       </div>
-      <form className="form-grid" onSubmit={handleSubmit} aria-busy={pending}>
+      <form
+        method="post"
+        className="form-grid"
+        onSubmit={handleSubmit}
+        aria-busy={pending}
+      >
         {!login ? (
           <label className="field">
             <span className="field-label">Nombre de usuario</span>

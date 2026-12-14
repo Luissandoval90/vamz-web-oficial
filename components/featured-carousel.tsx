@@ -113,8 +113,7 @@ export function FeaturedCarousel({
         <ResourceThumb
           resource={resource}
           optimize
-          priority
-          sizes="(max-width: 760px) 100vw, 1100px"
+          sizes="(max-width: 760px) 100vw, 700px"
         />
       </div>
       <div className="spotlight-shade" />
@@ -123,13 +122,14 @@ export function FeaturedCarousel({
         key={resource.id + "-copy"}
         data-instant={instant || reduced}
       >
-        <span className="spotlight-label">Destacados</span>
         <div className="spotlight-meta">
           <span>{getResourceKind(resource.filename)}</span>
           <span>{formatBytes(resource.fileSize)}</span>
         </div>
-        <h2 id="home-title">{resource.title || resource.filename}</h2>
-        {resource.description?.trim() && <p>{resource.description}</p>}
+        <h3 id="home-title">{resource.title || resource.filename}</h3>
+        {resource.description && resource.description.trim().length > 12 && (
+          <p>{resource.description}</p>
+        )}
         <div className="spotlight-actions">
           <Link
             href={"/recurso/" + resource.id}
