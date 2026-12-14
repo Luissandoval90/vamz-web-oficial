@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { groups } from "@/lib/catalog-groups";
 import { UiIcon } from "@/components/ui-icon";
 
 type SiteHeaderProps = {
@@ -14,18 +15,29 @@ type SiteHeaderProps = {
 export function SiteHeader({ actions, extraContent }: SiteHeaderProps) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [mega, setMega] = useState(false);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const close = () => {
+    setMega(false);
+    setOpen(false);
+  };
   const toggle = useRef<HTMLButtonElement>(null);
   const header = useRef<HTMLElement>(null);
   useEffect(() => {
-    if (!open) return;
+    if (!open && !mega) return;
     const dismiss = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
-        setOpen(false);
+        if (mega) {
+          setMega(false);
+          trigger.current?.focus();
+          return;
+        }
+        close();
         toggle.current?.focus();
       }
     };
     const outside = (event: PointerEvent) => {
-      if (!header.current?.contains(event.target as Node)) setOpen(false);
+      if (!header.current?.contains(event.target as Node)) close();
     };
     document.addEventListener("keydown", dismiss);
     document.addEventListener("pointerdown", outside);
@@ -33,10 +45,17 @@ export function SiteHeader({ actions, extraContent }: SiteHeaderProps) {
       document.removeEventListener("keydown", dismiss);
       document.removeEventListener("pointerdown", outside);
     };
-  }, [open]);
+  }, [open, mega]);
 
   return (
-    <header className="site-header" ref={header}>
+    <header
+      className="site-header"
+      ref={header}
+      onBlur={(e) => {
+        if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget))
+          close();
+      }}
+    >
       <div className="header-inner">
         <Link
           href="/"
@@ -52,7 +71,7 @@ export function SiteHeader({ actions, extraContent }: SiteHeaderProps) {
           aria-expanded={open}
           aria-controls="site-navigation"
           aria-label={open ? "Cerrar menú" : "Abrir menú"}
-          onClick={() => setOpen(!open)}
+          onClick={() => (open ? close() : setOpen(true))}
         >
           <UiIcon name={open ? "close" : "menu"} />
         </button>
@@ -64,25 +83,49 @@ export function SiteHeader({ actions, extraContent }: SiteHeaderProps) {
             <Link
               href="/"
               aria-current={pathname === "/" ? "page" : undefined}
-              onClick={() => setOpen(false)}
+              onClick={close}
             >
               <UiIcon name="cabin" /> Inicio
             </Link>
-            <Link
-              href="/recursos"
-              aria-current={pathname.startsWith("/recurs") ? "page" : undefined}
-              onClick={() => setOpen(false)}
+            <button
+              ref={trigger}
+              className="mega-trigger"
+              type="button"
+              aria-expanded={mega}
+              aria-controls="resource-menu"
+              onClick={() => setMega(!mega)}
             >
-              <UiIcon name="layers" /> Recursos
-            </Link>
+              <UiIcon name="layers" /> Recursos <UiIcon name="chevron" />
+            </button>
+            <div id="resource-menu" hidden={!mega} className="mega-panel">
+              <div className="mega-inner">
+                <Link className="mega-intro" href="/recursos" onClick={close}>
+                  <UiIcon name="grid" />
+                  <strong>Todos los recursos</strong>
+                  <UiIcon name="arrow" />
+                </Link>
+                <div className="mega-options">
+                  {groups.slice(1).map(([key, name, icon]) => (
+                    <Link
+                      key={key}
+                      href={"/recursos?type=" + key}
+                      onClick={close}
+                    >
+                      <UiIcon name={icon} />
+                      {name}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            </div>
             <Link
               href="/minecraft"
               aria-current={pathname === "/minecraft" ? "page" : undefined}
-              onClick={() => setOpen(false)}
+              onClick={close}
             >
               <UiIcon name="cube" /> Versiones
             </Link>
-            <Link href="/#comunidad" onClick={() => setOpen(false)}>
+            <Link href="/#comunidad" onClick={close}>
               <UiIcon name="message" /> Comunidad
             </Link>
           </nav>
@@ -92,7 +135,7 @@ export function SiteHeader({ actions, extraContent }: SiteHeaderProps) {
                 key={action.href}
                 className={`action-button ${action.variant === "primary" ? "is-accent" : "is-text"}`}
                 href={action.href}
-                onClick={() => setOpen(false)}
+                onClick={close}
               >
                 {action.label}
                 {action.variant === "primary" ? <UiIcon name="arrow" /> : null}

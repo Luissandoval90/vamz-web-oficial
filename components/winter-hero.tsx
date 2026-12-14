@@ -36,21 +36,6 @@ export function WinterHero() {
           </picture>
         </div>
       </div>
-      <div className="snowfall" aria-hidden="true">
-        {Array.from({ length: 42 }, (_, i) => (
-          <i
-            key={i}
-            style={{
-              left: ((i * 47) % 101) + "%",
-              animationDelay: -((i * 3.71) % 13) + "s",
-              animationDuration: 7 + (i % 8) + "s",
-              fontSize: 9 + ((i * 7) % 14) + "px",
-            }}
-          >
-            {i % 3 === 0 ? <UiIcon name="snowflake" /> : null}
-          </i>
-        ))}
-      </div>
     </section>
   );
 }

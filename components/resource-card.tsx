@@ -1,48 +1,118 @@
+"use client";
 import Link from "next/link";
-import { ResourceThumb } from "@/components/resource-thumb";
-import { ResourceMetrics } from "@/components/resource-metrics";
-import { UiIcon } from "@/components/ui-icon";
-import { formatBytes, getResourceKind } from "@/lib/resource-utils";
-import type { CatalogResource } from "@/components/resource-catalog";
-const publishedDate = new Intl.DateTimeFormat("es-PE", {
+import { useRef, useState, useId } from "react";
+import { ResourceThumb } from "./resource-thumb";
+import { ResourceMetrics } from "./resource-metrics";
+import { UiIcon } from "./ui-icon";
+import { formatBytes, getFileExtension } from "@/lib/resource-utils";
+import { cardKind } from "@/lib/catalog-groups";
+import type { CatalogResource } from "./resource-catalog";
+
+const date = new Intl.DateTimeFormat("es-PE", {
   day: "numeric",
   month: "short",
+  year: "numeric",
   timeZone: "UTC",
 });
-export function ResourceCard({ resource }: { resource: CatalogResource }) {
+export function ResourceCard({
+  resource,
+  kind,
+}: {
+  resource: CatalogResource;
+  kind?: string;
+}) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [shown, setShown] = useState(false);
+  const titleId = useId();
+  const title = resource.title?.trim() || resource.filename;
+  const href = "/recurso/" + resource.id;
+  const label = kind || cardKind(resource);
+  const size = formatBytes(resource.fileSize);
   return (
-    <article className="resource-card" data-reveal="card">
-      <Link
-        className="resource-card-link"
-        href={`/recurso/${resource.id}`}
-        prefetch={false}
-      >
-        <div className="resource-card-media">
+    <article className="product" data-reveal="card">
+      <Link className="product-link" href={href} prefetch={false}>
+        <div className="product-art">
           <ResourceThumb resource={resource} optimize />
-          <span className="resource-kind">
-            {getResourceKind(resource.filename)}
-          </span>
-          <span className="resource-open">
-            <UiIcon name="external" />
-          </span>
+          <span>{label}</span>
         </div>
-        <div className="resource-card-copy">
-          <div className="resource-card-meta">
-            <span>{formatBytes(resource.fileSize)}</span>
-            <time dateTime={resource.publishedAt ?? resource.createdAt}>
-              {publishedDate.format(
-                new Date(resource.publishedAt ?? resource.createdAt),
-              )}
-            </time>
-          </div>
-          <h3>{resource.title?.trim() || resource.filename}</h3>
-          <p>{resource.description?.trim() || `Por ${resource.author}`}</p>
-          <ResourceMetrics {...resource} />
-          <span className="resource-card-action">
-            Ver recurso <UiIcon name="arrow" />
-          </span>
+        <div className="product-text">
+          <h3>{title}</h3>
+          <p>
+            <span>{resource.author}</span>
+            <span>{size}</span>
+          </p>
         </div>
       </Link>
+      <div className="product-bottom">
+        <ResourceMetrics {...resource} />
+        <div className="product-actions">
+          <button
+            type="button"
+            aria-haspopup="dialog"
+            onClick={() => {
+              setShown(true);
+              dialog.current?.showModal();
+            }}
+          >
+            <UiIcon name="eye" />
+            Vista rápida
+          </button>
+          <Link href={href} prefetch={false} aria-label={"Ver " + title}>
+            <UiIcon name="arrow" />
+          </Link>
+        </div>
+      </div>
+      <dialog
+        className="peek"
+        ref={dialog}
+        aria-labelledby={titleId}
+        onClose={() => setShown(false)}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) dialog.current?.close();
+        }}
+      >
+        <div className="peek-inner">
+          <button
+            type="button"
+            className="peek-close"
+            aria-label="Cerrar vista rápida"
+            onClick={() => dialog.current?.close()}
+          >
+            <UiIcon name="close" />
+          </button>
+          {shown && (
+            <ResourceThumb
+              resource={resource}
+              optimize
+              sizes="(max-width:700px) 95vw, 620px"
+            />
+          )}
+          <div className="peek-text">
+            <small>
+              {label} · {getFileExtension(resource.filename).toUpperCase()} ·{" "}
+              {size}
+            </small>
+            <h2 id={titleId}>{title}</h2>
+            <p>
+              {resource.author} ·{" "}
+              {date.format(
+                new Date(resource.publishedAt ?? resource.createdAt),
+              )}
+            </p>
+            {resource.description?.trim() && (
+              <p className="peek-description">{resource.description}</p>
+            )}
+            <ResourceMetrics {...resource} />
+            <Link
+              href={href}
+              className="action-button is-accent"
+              onClick={() => dialog.current?.close()}
+            >
+              Ver detalles y descargar <UiIcon name="arrow" />
+            </Link>
+          </div>
+        </div>
+      </dialog>
     </article>
   );
 }

@@ -32,11 +32,7 @@ export default async function RecursosPage({
         </nav>
         <div className="catalog-page-heading">
           <div>
-            <h1 className="page-title">Recursos para tu mundo.</h1>
-            <p className="lead">
-              Busca por nombre, filtra por tipo y descarga lo que necesitas para
-              tu mundo.
-            </p>
+            <h1 className="page-title">Recursos</h1>
           </div>
         </div>
         <ResourceCatalog

@@ -2,10 +2,9 @@ import { WinterHero } from "@/components/winter-hero";
 
 import { PublicFrame } from "@/components/public-frame";
 import { FeaturedCarousel } from "@/components/featured-carousel";
-import { SocialLinkIcon } from "@/components/social-link-icon";
+import { NetworkLink } from "@/components/network-link";
 import { UiIcon } from "@/components/ui-icon";
 import { getPublicResources, getPublicSocialLinks } from "@/lib/public-content";
-import { getSocialLinkDisplayName } from "@/lib/social-links";
 export const dynamic = "force-dynamic";
 const questions = [
   [
@@ -50,15 +49,11 @@ export default async function Home() {
             aria-label="Comunidad"
           >
             {links.map((link) => (
-              <a
+              <NetworkLink
                 key={link.id}
-                href={link.url}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <SocialLinkIcon platform={link.platform} />
-                {getSocialLinkDisplayName(link.platform)}
-              </a>
+                platform={link.platform}
+                url={link.url}
+              />
             ))}
           </nav>
         )}
@@ -84,6 +79,21 @@ export default async function Home() {
           </div>
         </section>
       </main>
+      <div className="snowfall" aria-hidden="true">
+        {Array.from({ length: 56 }, (_, i) => (
+          <i
+            key={i}
+            style={{
+              left: ((i * 37) % 101) + "%",
+              animationDelay: -((i * 3.73) % 13) + "s",
+              animationDuration: 7 + (i % 8) + "s",
+              fontSize: 9 + ((i * 5) % 14) + "px",
+            }}
+          >
+            {i % 2 === 0 ? <UiIcon name="snowflake" /> : null}
+          </i>
+        ))}
+      </div>
     </PublicFrame>
   );
 }

@@ -238,7 +238,10 @@
   display: block;
 }
 .snowfall {
-  position: absolute;
+  position: fixed;
+  z-index: 12;
+  mix-blend-mode: difference;
+  opacity: 0.56;
   inset: 0;
   pointer-events: none;
   overflow: hidden;
@@ -269,10 +272,10 @@
     transform: translate3d(-10px, 0, 0);
   }
   40% {
-    transform: translate3d(24px, 300px, 0) rotate(100deg);
+    transform: translate3d(24px, 42vh, 0) rotate(100deg);
   }
   100% {
-    transform: translate3d(-20px, 780px, 0) rotate(260deg);
+    transform: translate3d(-20px, calc(100dvh + 55px), 0) rotate(260deg);
   }
 }
 @keyframes lift-in {

@@ -1,14 +1,8 @@
 "use client";
 
 import { useDeferredValue, useState } from "react";
-import { formatBytes, formatResourceDate } from "@/lib/resource-utils";
-import { UiIcon } from "@/components/ui-icon";
-import Link from "next/link";
-import {
-  ResourceMetrics,
-  type ResourceMetricsData,
-} from "@/components/resource-metrics";
-import { ResourceThumb } from "@/components/resource-thumb";
+import { ResourceCard } from "./resource-card";
+import type { ResourceMetricsData } from "./resource-metrics";
 
 type MinecraftDownload = Partial<ResourceMetricsData> & {
   id: string;
@@ -98,44 +92,18 @@ export function MinecraftCatalog({
         {filtered.length === 1 ? "versión disponible" : "versiones disponibles"}
       </p>
       {filtered.length ? (
-        <div className="minecraft-download-grid">
+        <div className="public-resource-grid preview-grid">
           {filtered.slice((current - 1) * 12, current * 12).map((item) => (
-            <article className="minecraft-download-card" key={item.id}>
-              <Link
-                className="minecraft-card-cover"
-                href={`/recurso/${item.id}`}
-              >
-                <ResourceThumb resource={item} optimize />
-              </Link>
-              <div className="minecraft-download-heading">
-                <span className="minecraft-edition">{item.edition}</span>
-                <span className="status-chip is-muted">{item.platform}</span>
-              </div>
-              <h2>
-                Minecraft <span className="text-accent">{item.version}</span>
-              </h2>
-              {item.title ? (
-                <p className="minecraft-download-title">{item.title}</p>
-              ) : null}
-              <p className="minecraft-download-description">
-                {item.description ||
-                  "Selecciona la descarga compatible con tu dispositivo."}
-              </p>
-              <div className="minecraft-download-meta">
-                <span>{formatBytes(item.fileSize)}</span>
-                <time dateTime={item.publishedAt ?? item.createdAt}>
-                  {formatResourceDate(item.publishedAt ?? item.createdAt)}
-                </time>
-              </div>
-              <ResourceMetrics {...item} />
-              <Link
-                className="action-button is-accent"
-                href={`/recurso/${item.id}`}
-                aria-label={`Ver Minecraft ${item.version}, ${item.edition}, ${item.platform}`}
-              >
-                Ver versión y descargar <UiIcon name="arrow" />
-              </Link>
-            </article>
+            <ResourceCard
+              key={item.id}
+              resource={{
+                ...item,
+                coverPath: item.coverPath ?? null,
+                author: item.edition + " · " + item.platform,
+                title: "Minecraft " + item.version,
+              }}
+              kind={item.platform}
+            />
           ))}
         </div>
       ) : (

@@ -4,6 +4,7 @@ import "./globals.css";
 import "./library.css";
 import "./studio.css";
 import "./winter.css";
+import "./discovery.css";
 import { connection } from "next/server";
 
 const manrope = Manrope({

@@ -4,11 +4,7 @@ import { useDeferredValue, useState } from "react";
 import { ResourceCard } from "@/components/resource-card";
 import { UiIcon } from "@/components/ui-icon";
 import { type ResourceMetricsData } from "@/components/resource-metrics";
-import {
-  imageExtensions,
-  archiveExtensions,
-  getFileExtension,
-} from "@/lib/resource-utils";
+import { groups, resourceGroup } from "@/lib/catalog-groups";
 
 export type CatalogResource = Partial<ResourceMetricsData> & {
   id: string;
@@ -21,29 +17,12 @@ export type CatalogResource = Partial<ResourceMetricsData> & {
   publishedAt: string | null;
   author: string;
 };
-const categories = [
-  "Todos",
-  "Imágenes",
-  "Packs y archivos",
-  "Documentos",
-  "Otros",
-];
+const categories = groups.map((group) => group[1]);
 const normalize = (text: string) =>
   text
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase();
-const categoryFor = (filename: string) => {
-  const ext = getFileExtension(filename);
-  return imageExtensions.has(ext)
-    ? "Imágenes"
-    : archiveExtensions.has(ext)
-      ? "Packs y archivos"
-      : ext === "pdf"
-        ? "Documentos"
-        : "Otros";
-};
-
 export function ResourceCatalog({
   resources,
   compact = false,
@@ -56,7 +35,7 @@ export function ResourceCatalog({
   initialCategory?: string;
 }) {
   const [search, setSearch] = useState(initialSearch);
-  const categoryKeys = ["all", "images", "packs", "documents", "other"];
+  const categoryKeys: string[] = groups.map((group) => group[0]);
   const [category, setCategory] = useState(
     categories[Math.max(0, categoryKeys.indexOf(initialCategory))],
   );
@@ -65,7 +44,10 @@ export function ResourceCatalog({
   const query = normalize(useDeferredValue(search).trim());
   const filtered = resources.filter(
     (item) =>
-      (category === "Todos" || categoryFor(item.filename) === category) &&
+      (category === "Todos" ||
+        resourceGroup(item) === category ||
+        (category === "Packs y archivos" &&
+          /\.(zip|rar|7z|mcaddon|mcpack)$/i.test(item.filename))) &&
       normalize(
         `${item.title ?? ""} ${item.description ?? ""} ${item.filename}`,
       ).includes(query),
@@ -151,7 +133,7 @@ export function ResourceCatalog({
       ) : null}
       {sorted.length ? (
         <>
-          <div className="public-resource-grid">
+          <div className="public-resource-grid preview-grid">
             {sorted.slice(0, visibleCount).map((resource) => (
               <ResourceCard resource={resource} key={resource.id} />
             ))}
