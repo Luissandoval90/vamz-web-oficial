@@ -1,4 +1,5 @@
 type IconName =
+  | "snowflake"
   | "gift"
   | "cube"
   | "cabin"
@@ -33,6 +34,8 @@ export function UiIcon({
   className?: string;
 }) {
   const paths: Record<IconName | CommunityIconName, string> = {
+    snowflake:
+      "M12 2v20M9 4l3 3 3-3M9 20l3-3 3 3M3 7l18 10M3 17 21 7M3 11l4-2-1-4M18 19l-1-4 4-2M3 13l4 2-1 4M18 5l-1 4 4 2",
     cabin: "M2 11 12 2l10 9M5 9v12h14V9M10 21v-7h4v7M17 6V3h2v5",
     cube: "m12 2 10 5.5v10L12 23 2 17.5v-10L12 2ZM2 7.5 12 13l10-5.5M12 13v10M7 5l10 5.5",
     gift: "M3 8h18v5H3zM5 13v8h14v-8M12 8v13M12 8C4 8 4 2 7 2c3 0 5 6 5 6Zm0 0c8 0 8-6 5-6-3 0-5 6-5 6Z",

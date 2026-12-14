@@ -137,7 +137,7 @@ export default async function ResourceDetailPage({
             <div className="resource-title-row">
               <div className="creator-avatar">
                 <Image
-                  src="/vamz-character.webp"
+                  src="/vamz-dorado.webp"
                   alt=""
                   width={42}
                   height={42}
