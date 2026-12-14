@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { ResourcePreview } from "./resource-card";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { ResourceThumb } from "@/components/resource-thumb";
 import { UiIcon } from "@/components/ui-icon";
@@ -85,12 +85,14 @@ export function FeaturedCarousel({
       onMouseLeave={() => setHovered(false)}
       onFocusCapture={() => setPlaying(false)}
       onKeyDown={(event) => {
+        if ((event.target as Element).closest("dialog")) return;
         if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
           event.preventDefault();
           select(index + (event.key === "ArrowRight" ? 1 : -1), true);
         }
       }}
       onTouchStart={(event) => {
+        if ((event.target as Element).closest("dialog")) return;
         touch.current = {
           x: event.touches[0].clientX,
           y: event.touches[0].clientY,
@@ -130,16 +132,8 @@ export function FeaturedCarousel({
         {resource.description && resource.description.trim().length > 12 && (
           <p>{resource.description}</p>
         )}
-        <div className="spotlight-actions">
-          <Link
-            href={"/recurso/" + resource.id}
-            prefetch={false}
-            className="action-button is-accent"
-          >
-            Ver recurso <UiIcon name="arrow" />
-          </Link>
-        </div>
       </div>
+      <ResourcePreview resource={resource} onOpen={() => setPlaying(false)} />
       {resources.length > 1 ? (
         <div className="spotlight-navigation">
           <div

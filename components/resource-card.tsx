@@ -1,5 +1,5 @@
 "use client";
-import Link from "next/link";
+
 import { useRef, useState, useId } from "react";
 import { ResourceThumb } from "./resource-thumb";
 import { ResourceMetrics } from "./resource-metrics";
@@ -23,16 +23,13 @@ export function ResourceCard({
   kind?: string;
   priority?: boolean;
 }) {
-  const dialog = useRef<HTMLDialogElement>(null);
-  const [shown, setShown] = useState(false);
-  const titleId = useId();
   const title = resource.title?.trim() || resource.filename;
-  const href = "/recurso/" + resource.id;
+
   const label = kind || cardKind(resource);
   const size = formatBytes(resource.fileSize);
   return (
     <article className="product" data-reveal="card">
-      <Link className="product-link" href={href} prefetch={false}>
+      <div className="product-link">
         <div className="product-art">
           <ResourceThumb
             resource={resource}
@@ -49,26 +46,46 @@ export function ResourceCard({
             <span>{size}</span>
           </p>
         </div>
-      </Link>
+      </div>
       <div className="product-bottom">
         <ResourceMetrics {...resource} />
-        <div className="product-actions">
-          <button
-            type="button"
-            aria-haspopup="dialog"
-            onClick={() => {
-              setShown(true);
-              dialog.current?.showModal();
-            }}
-          >
-            <UiIcon name="eye" />
-            Vista rápida
-          </button>
-          <Link href={href} prefetch={false} aria-label={"Ver " + title}>
-            <UiIcon name="arrow" />
-          </Link>
-        </div>
       </div>
+      <ResourcePreview resource={resource} kind={label} />
+    </article>
+  );
+}
+
+export function ResourcePreview({
+  resource,
+  kind,
+  onOpen,
+}: {
+  resource: CatalogResource;
+  kind?: string;
+  onOpen?: () => void;
+}) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [shown, setShown] = useState(false);
+  const titleId = useId();
+  const title = resource.title?.trim() || resource.filename;
+  const label = kind || cardKind(resource);
+  const size = formatBytes(resource.fileSize);
+  return (
+    <>
+      <button
+        type="button"
+        aria-label={"Vista previa de " + title}
+        aria-haspopup="dialog"
+        className="preview-hit"
+        onClick={() => {
+          onOpen?.();
+          setShown(true);
+          dialog.current?.showModal();
+          void fetch("/api/resources/" + resource.id + "/stats", {
+            method: "POST",
+          }).catch(() => {});
+        }}
+      />
       <dialog
         className="peek"
         ref={dialog}
@@ -110,16 +127,16 @@ export function ResourceCard({
               <p className="peek-description">{resource.description}</p>
             )}
             <ResourceMetrics {...resource} />
-            <Link
-              href={href}
+            <a
               className="action-button is-accent"
-              onClick={() => dialog.current?.close()}
+              download={resource.filename}
+              href={"/api/resources/" + resource.id + "?download=1"}
             >
-              Ver detalles y descargar <UiIcon name="arrow" />
-            </Link>
+              <UiIcon name="download" /> Descargar
+            </a>
           </div>
         </div>
       </dialog>
-    </article>
+    </>
   );
 }
